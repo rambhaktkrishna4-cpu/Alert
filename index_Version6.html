@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Windows Security Alert</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body, html {
+      background: #181818;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .alert-window {
+      background: #fff;
+      border: 4px solid #d32f2f;
+      box-shadow: 0 0 40px #d32f2f80, 0 0 10px #0008;
+      border-radius: 7px;
+      width: 410px;
+      padding: 30px 20px 18px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      animation: shake 0.5s infinite alternate;
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-5px); }
+      100% { transform: translateX(5px); }
+    }
+    .warning-sign {
+      font-size: 80px;
+      color: #d32f2f;
+      animation: flash 0.6s infinite;
+      margin-bottom: 8px;
+    }
+    @keyframes flash {
+      0%, 100% { color: #d32f2f; }
+      50% { color: #ff1744; text-shadow: 0 0 20px #ff1744; }
+    }
+    .alert-title {
+      font-size: 1.6em;
+      font-weight: bold;
+      color: #d32f2f;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      animation: flash 0.8s infinite;
+    }
+    .alert-message {
+      font-size: 1.07em;
+      color: #333;
+      background: #ffeaea;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #d32f2f50;
+      margin-bottom: 18px;
+      line-height: 1.45;
+      box-shadow: 0 0 6px #d32f2f30;
+      animation: flashbg 1s infinite;
+    }
+    @keyframes flashbg {
+      0%, 100% { background: #ffeaea; }
+      50% { background: #fff5f5; }
+    }
+    .button-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .alert-btn {
+      flex: 1 1 45%;
+      padding: 12px 6px;
+      font-size: 1em;
+      font-weight: bold;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 6px #d32f2f23;
+    }
+    .risk-btn {
+      background: #fff;
+      color: #d32f2f;
+      border: 2px solid #d32f2f;
+      transition: background 0.2s;
+    }
+    .risk-btn:hover {
+      background: #ffd1d1;
+    }
+    .support-btn {
+      background: #d32f2f;
+      color: #fff;
+      border: 2px solid #d32f2f;
+      transition: background 0.2s;
+    }
+    .support-btn:hover {
+      background: #ff1744;
+    }
+    .support-contact {
+      font-size: 1.3em;
+      margin-top: 0px;
+      color: #222;
+      background: #fff0f0;
+      padding: 14px 0;
+      border-radius: 4px;
+      border: 2px dashed #d32f2f80;
+      letter-spacing: 1px;
+      font-weight: 700;
+      animation: flashbg 0.5s infinite;
+    }
+    .stop-sign {
+      font-size: 2.1em;
+      color: #fff;
+      background: #d32f2f;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px auto;
+      box-shadow: 0 0 12px #d32f2f77;
+      animation: flash 0.7s infinite;
+      border: 3px solid #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="alert-window" id="alertWindow">
+    <div class="stop-sign">STOP</div>
+    <div class="warning-sign">&#9888;</div>
+    <div class="alert-title">Warning! Virus Detected</div>
+    <div class="alert-message">
+      <b>Hacker ID Breach Detected!</b> <br>
+      Your system security is compromised. <br>
+      Sensitive data at risk of permanent loss.<br>
+      <span style="color:#d32f2f; font-weight:bold;">Immediate action required!</span>
+    </div>
+    <div class="button-group">
+      <button class="alert-btn risk-btn" id="riskBtn">
+        I Agree, Taking Risk (May Lose Permanent Access)
+      </button>
+      <button class="alert-btn support-btn" onclick="window.location.href='tel:8622394788'">
+        Contact Support For Free Fix
+      </button>
+    </div>
+    <div class="support-contact" id="supportContact">
+      <span style="color:#d32f2f;">Support Number:</span> <b id="supportNum">862-239-4788</b>
+    </div>
+  </div>
+  <script>
+    // Flash support number
+    setInterval(() => {
+      const el = document.getElementById('supportNum');
+      el.style.color = el.style.color === 'red' ? '#d32f2f' : 'red';
+      el.style.background = el.style.background === 'yellow' ? '' : 'yellow';
+    }, 400);
+
+    document.getElementById("riskBtn").onclick = function() {
+      alert("You chose to take the risk. Permanent access may be lost!");
+    };
+  </script>
+</body>
+</html>
